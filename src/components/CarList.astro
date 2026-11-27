@@ -1,0 +1,35 @@
+---
+// 车辆列表（首页和"在售车辆"页共用）。
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+	cars: CollectionEntry<'cars'>[];
+}
+
+const { cars } = Astro.props;
+---
+
+{
+	cars.length === 0 ? (
+		<p>暂无车辆，敬请期待。</p>
+	) : (
+		<ul>
+			{cars.map((car) => (
+				<li>
+					<a href={`/cars/${car.id}/`}>
+						{car.data.heroImage && (
+							<img width={360} height={180} src={car.data.heroImage} alt={car.data.title} />
+						)}
+						<h3>
+							{car.data.title}
+							{car.data.sold && '（已售）'}
+						</h3>
+					</a>
+					<p>
+						<strong>{car.data.price} 万元</strong> · {car.data.year} 年 · {car.data.mileage} 万公里
+					</p>
+				</li>
+			))}
+		</ul>
+	)
+}

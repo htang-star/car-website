@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import CarList from '../../components/CarList.astro';
+import { SITE_TITLE } from '../../consts';
+
+const byNewest = (a: { data: { listedDate: Date } }, b: { data: { listedDate: Date } }) =>
+	b.data.listedDate.valueOf() - a.data.listedDate.valueOf();
+
+const all = await getCollection('cars');
+const available = all.filter((car) => !car.data.sold).sort(byNewest);
+const sold = all.filter((car) => car.data.sold).sort(byNewest);
+---
+
+<Layout title={`在售车辆 - ${SITE_TITLE}`} description="查看所有在售二手车">
+	<h1>在售车辆</h1>
+	<CarList cars={available} />
+
+	{
+		sold.length > 0 && (
+			<>
+				<h2>已售车辆</h2>
+				<CarList cars={sold} />
+			</>
+		)
+	}
+</Layout>

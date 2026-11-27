@@ -1,3 +1,38 @@
+# 诚信二手车网站
+
+基于 Astro 的简单二手车网站（简体中文），部署在 Cloudflare Workers 上。
+
+## 日常更新（不需要改代码）
+
+| 想做的事 | 改哪里 |
+| :-- | :-- |
+| 改网站名称、电话、微信、地址 | `src/consts.ts` |
+| 上架新车 | 在 `src/content/cars/` 新建一个 `.md` 文件（复制现有的一份再修改最省事） |
+| 标记已售 | 在该车文件顶部加上 `sold: true` |
+| 下架车辆 | 删除该车的 `.md` 文件 |
+| 车辆图片 | 把图片放进 `public/cars/`，然后写 `heroImage: "/cars/文件名.jpg"` |
+| 关于我们页面 | `src/pages/about.astro` |
+
+文件名就是网址：`src/content/cars/honda-civic-2020.md` → `/cars/honda-civic-2020/`。
+文件名请只用英文小写字母、数字和连字符。
+
+车辆文件顶部 `---` 之间的字段：`title`、`description`、`price`（万元，数字）、`year`、
+`mileage`（万公里，数字）、`listedDate`（如 `2026-11-01`）为必填；
+`transmission`、`fuel`、`color`、`heroImage`、`sold` 为选填。数字不要加引号。
+
+## 发布前检查
+
+```bash
+npm install        # 第一次使用时
+npm run dev        # 本地预览：http://localhost:4321
+npm run check      # 构建 + 类型检查 + Cloudflare 试部署（不会真正上线）
+npm run deploy     # 正式发布到 Cloudflare（需先运行 npm run build）
+```
+
+如果某辆车的字段写错（例如缺少价格），`npm run build` 会报错并指出是哪个文件，网站不会被发布成坏的版本。
+
+---
+
 # Astro Starter Kit: Blog
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/cloudflare/templates/tree/main/astro-blog-starter-template)

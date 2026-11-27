@@ -1,0 +1,47 @@
+---
+// 单辆车详情页，网址为 /cars/<文件名>/
+import { type CollectionEntry, getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import FormattedDate from '../../components/FormattedDate.astro';
+import { SITE_TITLE, CONTACT_PHONE, CONTACT_WECHAT } from '../../consts';
+
+export async function getStaticPaths() {
+	const cars = await getCollection('cars');
+	return cars.map((car) => ({
+		params: { slug: car.id },
+		props: car,
+	}));
+}
+type Props = CollectionEntry<'cars'>;
+
+const car = Astro.props;
+const { Content } = await render(car);
+const d = car.data;
+---
+
+<Layout title={`${d.title} - ${SITE_TITLE}`} description={d.description} image={d.heroImage}>
+	<article>
+		{d.heroImage && <img width={720} height={360} src={d.heroImage} alt={d.title} />}
+		<h1>{d.title}{d.sold && '（已售）'}</h1>
+		<p>{d.description}</p>
+
+		<table>
+			<tbody>
+				<tr><th>售价</th><td>{d.price} 万元</td></tr>
+				<tr><th>上牌年份</th><td>{d.year} 年</td></tr>
+				<tr><th>表显里程</th><td>{d.mileage} 万公里</td></tr>
+				{d.transmission && <tr><th>变速箱</th><td>{d.transmission}</td></tr>}
+				{d.fuel && <tr><th>燃料类型</th><td>{d.fuel}</td></tr>}
+				{d.color && <tr><th>车身颜色</th><td>{d.color}</td></tr>}
+				<tr><th>上架日期</th><td><FormattedDate date={d.listedDate} /></td></tr>
+			</tbody>
+		</table>
+
+		<h2>车况说明</h2>
+		<Content />
+
+		<h2>看车咨询</h2>
+		<p>电话：<a href={`tel:${CONTACT_PHONE}`}>{CONTACT_PHONE}</a>　微信：{CONTACT_WECHAT}</p>
+		<p><a href="/cars/">← 返回车辆列表</a></p>
+	</article>
+</Layout>
