@@ -16,9 +16,10 @@
 文件名就是网址：`src/content/cars/honda-civic-2020.md` → `/cars/honda-civic-2020/`。
 文件名请只用英文小写字母、数字和连字符。
 
-车辆文件顶部 `---` 之间的字段：`title`、`description`、`price`（万元，数字）、`year`、
-`mileage`（万公里，数字）、`listedDate`（如 `2026-11-01`）为必填；
-`transmission`、`fuel`、`color`、`heroImage`、`sold` 为选填。数字不要加引号。
+车辆文件顶部 `---` 之间的字段：`title`、`description`、`listedDate`（如 `2026-11-01`）为必填；
+`price`（万元）、`year`、`mileage`（万公里）不填时显示"待定"，填写时必须是数字、不要加引号；
+`transmission`、`fuel`、`color`、`heroImage`、`sold` 为选填。以 `#` 开头的行会被忽略。
+图片建议宽 1600 像素左右，并去除手机照片中的定位信息。
 
 ## 发布前检查
 

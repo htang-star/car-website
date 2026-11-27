@@ -26,7 +26,9 @@ const { cars } = Astro.props;
 						</h3>
 					</a>
 					<p>
-						<strong>{car.data.price} 万元</strong> · {car.data.year} 年 · {car.data.mileage} 万公里
+						<strong>{car.data.price !== undefined ? `${car.data.price} 万元` : '价格待定'}</strong>
+						{car.data.year !== undefined && ` · ${car.data.year} 年`}
+						{car.data.mileage !== undefined && ` · ${car.data.mileage} 万公里`}
 					</p>
 				</li>
 			))}

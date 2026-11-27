@@ -10,9 +10,10 @@ const cars = defineCollection({
 	schema: z.object({
 		title: z.string(), // 车型名称，例如 "2019 款 丰田 卡罗拉 1.2T"
 		description: z.string(), // 一句话简介
-		price: z.number(), // 售价，单位：万元
-		year: z.number().int(), // 上牌年份
-		mileage: z.number(), // 表显里程，单位：万公里
+		// 以下三项可暂时不填，页面会显示"待定"；填写时必须是数字
+		price: z.number().optional(), // 售价，单位：万元
+		year: z.number().int().optional(), // 上牌年份
+		mileage: z.number().optional(), // 表显里程，单位：万公里
 		transmission: z.string().optional(), // 变速箱，例如 "自动"
 		fuel: z.string().optional(), // 燃料类型，例如 "汽油"
 		color: z.string().optional(), // 车身颜色

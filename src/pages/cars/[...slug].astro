@@ -27,9 +27,9 @@ const d = car.data;
 
 		<table>
 			<tbody>
-				<tr><th>售价</th><td>{d.price} 万元</td></tr>
-				<tr><th>上牌年份</th><td>{d.year} 年</td></tr>
-				<tr><th>表显里程</th><td>{d.mileage} 万公里</td></tr>
+				<tr><th>售价</th><td>{d.price !== undefined ? `${d.price} 万元` : '待定'}</td></tr>
+				<tr><th>上牌年份</th><td>{d.year !== undefined ? `${d.year} 年` : '待定'}</td></tr>
+				<tr><th>表显里程</th><td>{d.mileage !== undefined ? `${d.mileage} 万公里` : '待定'}</td></tr>
 				{d.transmission && <tr><th>变速箱</th><td>{d.transmission}</td></tr>}
 				{d.fuel && <tr><th>燃料类型</th><td>{d.fuel}</td></tr>}
 				{d.color && <tr><th>车身颜色</th><td>{d.color}</td></tr>}
