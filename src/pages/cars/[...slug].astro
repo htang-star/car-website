@@ -17,31 +17,55 @@ type Props = CollectionEntry<'cars'>;
 const car = Astro.props;
 const { Content } = await render(car);
 const d = car.data;
+const tbd = '待定';
 ---
 
 <Layout title={`${d.title} - ${SITE_TITLE}`} description={d.description} image={d.heroImage}>
-	<article>
-		{d.heroImage && <img width={720} height={360} src={d.heroImage} alt={d.title} />}
-		<h1>{d.title}{d.sold && '（已售）'}</h1>
-		<p>{d.description}</p>
+	<p class="breadcrumb"><a href="/cars/">在售车辆</a> / {d.title}</p>
 
-		<table>
-			<tbody>
-				<tr><th>售价</th><td>{d.price !== undefined ? `${d.price} 万元` : '待定'}</td></tr>
-				<tr><th>上牌年份</th><td>{d.year !== undefined ? `${d.year} 年` : '待定'}</td></tr>
-				<tr><th>表显里程</th><td>{d.mileage !== undefined ? `${d.mileage} 万公里` : '待定'}</td></tr>
-				{d.transmission && <tr><th>变速箱</th><td>{d.transmission}</td></tr>}
-				{d.fuel && <tr><th>燃料类型</th><td>{d.fuel}</td></tr>}
-				{d.color && <tr><th>车身颜色</th><td>{d.color}</td></tr>}
-				<tr><th>上架日期</th><td><FormattedDate date={d.listedDate} /></td></tr>
-			</tbody>
-		</table>
+	<div class="detail">
+		<div class="detail-photo-wrap">
+			<div class="detail-photo">
+				{d.heroImage && <img src={d.heroImage} alt={d.title} width={1600} height={1200} />}
+				{d.sold && <span class="badge-sold">已售</span>}
+			</div>
+		</div>
 
-		<h2>车况说明</h2>
-		<Content />
+		<aside class="panel">
+			<h1>{d.title}</h1>
+			<p class="summary">{d.description}</p>
+			{
+				d.price !== undefined ? (
+					<p class="price">
+						{d.price}
+						<small>万元</small>
+					</p>
+				) : (
+					<p class="price tbd">价格待定</p>
+				)
+			}
 
-		<h2>看车咨询</h2>
-		<p>电话：<a href={`tel:${CONTACT_PHONE}`}>{CONTACT_PHONE}</a>　微信：{CONTACT_WECHAT}</p>
-		<p><a href="/cars/">← 返回车辆列表</a></p>
-	</article>
+			<table class="specs">
+				<tbody>
+					<tr><th>上牌年份</th><td>{d.year !== undefined ? `${d.year} 年` : tbd}</td></tr>
+					<tr><th>表显里程</th><td>{d.mileage !== undefined ? `${d.mileage} 万公里` : tbd}</td></tr>
+					{d.transmission && <tr><th>变速箱</th><td>{d.transmission}</td></tr>}
+					{d.fuel && <tr><th>燃料类型</th><td>{d.fuel}</td></tr>}
+					{d.color && <tr><th>车身颜色</th><td>{d.color}</td></tr>}
+					<tr><th>上架日期</th><td><FormattedDate date={d.listedDate} /></td></tr>
+				</tbody>
+			</table>
+
+			<div class="contact-box">
+				<p>{d.sold ? '此车已售出，欢迎咨询其他车辆。' : '对这辆车感兴趣？欢迎来电预约看车。'}</p>
+				<a class="btn btn-primary" href={`tel:${CONTACT_PHONE}`}>电话咨询 {CONTACT_PHONE}</a>
+				<p class="wechat">微信：{CONTACT_WECHAT}</p>
+			</div>
+		</aside>
+
+		<section class="description">
+			<h2>车况说明</h2>
+			<Content />
+		</section>
+	</div>
 </Layout>

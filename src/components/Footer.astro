@@ -1,16 +1,17 @@
 ---
-import { SITE_TITLE, CONTACT_PHONE } from '../consts';
+import { SITE_TITLE, CONTACT_PHONE, CONTACT_ADDRESS } from '../consts';
 const today = new Date();
 ---
 
-<footer>
-	&copy; {today.getFullYear()} {SITE_TITLE} 版权所有 · 电话：{CONTACT_PHONE}
+<footer class="site-footer">
+	<div class="inner">
+		<div>
+			<strong>{SITE_TITLE}</strong><br />
+			&copy; {today.getFullYear()} 版权所有
+		</div>
+		<div>
+			电话：<a href={`tel:${CONTACT_PHONE}`}>{CONTACT_PHONE}</a><br />
+			地址：{CONTACT_ADDRESS}
+		</div>
+	</div>
 </footer>
-<style>
-	footer {
-		padding: 2em 1em 6em 1em;
-		background: linear-gradient(var(--gray-gradient)) no-repeat;
-		color: rgb(var(--gray));
-		text-align: center;
-	}
-</style>

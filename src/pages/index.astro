@@ -4,18 +4,45 @@ import Layout from '../layouts/Layout.astro';
 import CarList from '../components/CarList.astro';
 import { SITE_TITLE, SITE_DESCRIPTION, CONTACT_PHONE } from '../consts';
 
-// 首页显示最新上架的 3 辆在售车辆
+// 首页显示最新上架的 6 辆在售车辆
 const latest = (await getCollection('cars', ({ data }) => !data.sold))
 	.sort((a, b) => b.data.listedDate.valueOf() - a.data.listedDate.valueOf())
-	.slice(0, 3);
+	.slice(0, 6);
 ---
 
 <Layout title={SITE_TITLE} description={SITE_DESCRIPTION}>
-	<h1>欢迎来到{SITE_TITLE}</h1>
-	<p>{SITE_DESCRIPTION}每辆车均经过检测，支持到店看车、试驾。</p>
-	<p>看车咨询电话：<a href={`tel:${CONTACT_PHONE}`}>{CONTACT_PHONE}</a></p>
+	<section class="hero" slot="hero">
+		<div class="hero-inner">
+			<h1>买好车，来{SITE_TITLE}</h1>
+			<p>{SITE_DESCRIPTION}每辆车均经过检测，支持到店看车、试驾。</p>
+			<div class="hero-actions">
+				<a class="btn btn-light" href="/cars/">查看在售车辆 →</a>
+				<a class="btn btn-outline" href={`tel:${CONTACT_PHONE}`}>电话咨询 {CONTACT_PHONE}</a>
+			</div>
+		</div>
+	</section>
 
-	<h2>最新上架</h2>
+	<section class="features">
+		<div class="feature">
+			<div class="feature-icon">检</div>
+			<h3>车况透明</h3>
+			<p>每辆车如实描述，事故、泡水、火烧车一律不收。</p>
+		</div>
+		<div class="feature">
+			<div class="feature-icon">证</div>
+			<h3>手续齐全</h3>
+			<p>过户、保险手续一站式办理，省心省时。</p>
+		</div>
+		<div class="feature">
+			<div class="feature-icon">驾</div>
+			<h3>到店试驾</h3>
+			<p>欢迎预约看车，满意再买，价格实在不玩套路。</p>
+		</div>
+	</section>
+
+	<div class="section-head">
+		<h2>最新上架</h2>
+		<a href="/cars/">查看全部 →</a>
+	</div>
 	<CarList cars={latest} />
-	<p><a href="/cars/">查看全部车辆 →</a></p>
 </Layout>
